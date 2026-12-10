@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/bitchord-core",
+    "crates/bitchord-windows",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[workspace.dependencies]
+thiserror = "2.0"
+tokio = { version = "1.42", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip", "brotli", "stream"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dirs = "5.0"
+parking_lot = "0.12"
+cpal = "0.15"
+symphonia = { version = "0.5", features = ["aac", "alac", "flac", "isomp4", "mkv", "mp3", "ogg", "pcm", "vorbis", "wav", "opt-simd"] }
+rand = "0.8"
+url = "2.5"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+sha1 = "0.10"
+aes-gcm = "0.10"
+base64 = "0.22"
+lofty = "0.22"
+walkdir = "2.5"
+notify = "7.0"
+rquickjs = "0.15"
+md-5 = "0.10"
+tokio-tungstenite = "0.26"
+

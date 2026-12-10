@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BitChord",
+  "version": "0.5.0",
+  "identifier": "com.music.bitchord.desktop",
+  "build": {
+    "beforeDevCommand": "npm --prefix ../ui run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm --prefix ../ui run build",
+    "frontendDist": "../ui/dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "BitChord",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 860,
+        "minHeight": 580,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob: https://lh3.googleusercontent.com https://*.ggpht.com https://i.ytimg.com https://*.ytimg.com https://*.googleusercontent.com https://*.mzstatic.com https://*.scdn.co; media-src 'self' blob: https://*.googlevideo.com https://*.apple.com https://*.mzstatic.com https://*.scdn.co; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: ipc: http://ipc.localhost https://*.apple.com https://*.mzstatic.com https://*.googlevideo.com"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

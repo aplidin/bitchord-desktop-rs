@@ -1,0 +1,153 @@
+/* BitChord Desktop — Exact design tokens ported from DesktopTheme.kt */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #202020;
+  --surface: #0d0d0f;
+  --surface-raised: #1c1c1e;
+  --sidebar-surface: #0d0d0f;
+  --sidebar-mica: rgba(13, 13, 15, 0.82);
+  --chrome-surface: #0d0d0f;
+  --glass: rgba(28, 28, 30, 0.65);
+  --glass-strong: rgba(13, 13, 15, 0.86);
+  --bar-glass: #222224;
+  --bar-edge: rgba(255, 255, 255, 0.11);
+
+  --accent: #ffffff;
+  --on-accent: #000000;
+  --nav-accent: #fa586a;
+  --nav-accent-soft: rgba(250, 88, 106, 0.15);
+  --nav-selected: #2d2d2d;
+
+  --fg: #ffffff;
+  --fg-muted: #c7c7cc;
+  --secondary: #8e8e93;
+  --divider: #2c2c2e;
+  --destructive: #ff453a;
+
+  --card-fill: rgba(26, 26, 29, 0.98);
+  --card-inset: rgba(255, 255, 255, 0.065);
+  --card-edge: rgba(255, 255, 255, 0.11);
+  --row-hover: rgba(255, 255, 255, 0.08);
+  --row-active: rgba(255, 255, 255, 0.12);
+  --scrim: rgba(0, 0, 0, 0.56);
+
+  --search-surface: #27272b;
+  --top-player-surface: #323236;
+  --floating-player-surface: rgba(32, 33, 36, 0.84);
+  --subtle-fill: rgba(255, 255, 255, 0.07);
+  --striped-row: rgba(255, 255, 255, 0.035);
+
+  --shadow-float: 0 20px 50px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --shadow-art: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="pitchBlack"] {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --surface: #000000;
+  --surface-raised: #111113;
+  --sidebar-surface: #000000;
+  --sidebar-mica: #000000;
+  --chrome-surface: #000000;
+  --glass: rgba(16, 16, 18, 0.78);
+  --glass-strong: rgba(0, 0, 0, 0.92);
+  --bar-glass: #121214;
+  --bar-edge: rgba(255, 255, 255, 0.12);
+
+  --accent: #ffffff;
+  --on-accent: #000000;
+  --nav-accent: #fa586a;
+  --nav-accent-soft: rgba(250, 88, 106, 0.16);
+  --nav-selected: #1c1c1e;
+
+  --fg: #ffffff;
+  --fg-muted: #c7c7cc;
+  --secondary: #8e8e93;
+  --divider: #202022;
+  --destructive: #ff453a;
+
+  --card-fill: #0c0c0e;
+  --card-inset: rgba(255, 255, 255, 0.06);
+  --card-edge: rgba(255, 255, 255, 0.11);
+  --row-hover: rgba(255, 255, 255, 0.08);
+  --row-active: rgba(255, 255, 255, 0.12);
+  --scrim: rgba(0, 0, 0, 0.72);
+
+  --search-surface: #161618;
+  --top-player-surface: #18181b;
+  --floating-player-surface: rgba(16, 16, 19, 0.88);
+  --subtle-fill: rgba(255, 255, 255, 0.07);
+  --striped-row: rgba(255, 255, 255, 0.03);
+
+  --shadow-float: 0 22px 54px rgba(0, 0, 0, 0.82), 0 4px 16px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.6);
+  --shadow-art: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --surface-raised: #edeff4;
+  --sidebar-surface: #e9ecf2;
+  --sidebar-mica: rgba(233, 236, 242, 0.84);
+  --chrome-surface: #f0f2f6;
+  --glass: rgba(239, 241, 245, 0.86);
+  --glass-strong: rgba(247, 248, 252, 0.94);
+  --bar-glass: rgba(231, 235, 241, 0.92);
+  --bar-edge: rgba(29, 38, 54, 0.14);
+
+  --accent: #1c1d21;
+  --on-accent: #ffffff;
+  --nav-accent: #cd3659;
+  --nav-accent-soft: rgba(205, 54, 89, 0.12);
+  --nav-selected: #dddddd;
+
+  --fg: #1b1c20;
+  --fg-muted: #343b48;
+  --secondary: #4d5767;
+  --divider: #d5dae4;
+  --destructive: #be3545;
+
+  --card-fill: #ffffff;
+  --card-inset: #eef1f6;
+  --card-edge: rgba(29, 38, 54, 0.14);
+  --row-hover: rgba(37, 50, 77, 0.09);
+  --row-active: rgba(37, 50, 77, 0.14);
+  --scrim: rgba(13, 14, 19, 0.45);
+
+  --search-surface: #e8ecf3;
+  --top-player-surface: #e4e8ef;
+  --floating-player-surface: rgba(232, 236, 243, 0.88);
+  --subtle-fill: rgba(29, 38, 54, 0.07);
+  --striped-row: rgba(29, 38, 54, 0.045);
+
+  --shadow-float: 0 18px 40px rgba(20, 28, 45, 0.16), 0 2px 10px rgba(20, 28, 45, 0.08);
+  --shadow-card: 0 8px 22px rgba(20, 28, 45, 0.08);
+  --shadow-art: 0 8px 20px rgba(20, 28, 45, 0.16);
+}
+
+:root {
+  --font-sans: "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display", "Segoe UI Variable",
+    "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --titlebar-h: 40px;
+  --sidebar-w: 236px;
+  --sidebar-rail-w: 72px;
+  --queue-w: 340px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --blur-strength: 28px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-blur="off"] {
+  --blur-strength: 0px;
+}
