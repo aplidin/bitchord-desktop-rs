@@ -25,9 +25,32 @@ use bitchord_windows::{
 use commands::{apply_window_backdrop, AppState};
 use parking_lot::Mutex;
 use tauri::{Emitter, Manager};
-use tracing::info;
+use tracing::{error, info};
+
+fn install_panic_hook() {
+    std::panic::set_hook(Box::new(|info| {
+        let base = std::env::var_os("APPDATA")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(std::env::temp_dir);
+        let dir = base.join("BitChord");
+        let _ = std::fs::create_dir_all(&dir);
+        let log_path = dir.join("crash.log");
+        let msg = format!(
+            "[BitChord Crash] {}\nLocation: {:?}\n\n",
+            info,
+            info.location()
+        );
+        let _ = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(&log_path)
+            .and_then(|mut f| std::io::Write::write_all(&mut f, msg.as_bytes()));
+    }));
+}
 
 pub fn run() {
+    install_panic_hook();
+
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
@@ -37,7 +60,13 @@ pub fn run() {
 
     let settings = Arc::new(SettingsStore::load_default());
     let initial_cfg = settings.get();
-    let db = Arc::new(LibraryDb::open_default().expect("Failed to open BitChord library database"));
+    let db = Arc::new(match LibraryDb::open_default() {
+        Ok(db) => db,
+        Err(err) => {
+            error!(error = %err, "Failed to open on-disk library.db; falling back to in-memory DB");
+            LibraryDb::open_in_memory().expect("Failed to open in-memory SQLite fallback")
+        }
+    });
     let sessions = Arc::new(SessionStore::default_store());
 
     let innertube = Arc::new(InnerTubeClient::new(
@@ -97,6 +126,12 @@ pub fn run() {
     tauri::Builder::default()
         .manage(app_state)
         .setup(move |app| {
+            // Start AudioEngine async background loops now that Tauri's Tokio runtime is live
+            let engine_for_loops = Arc::clone(&engine);
+            tauri::async_runtime::spawn(async move {
+                engine_for_loops.start_background_loops();
+            });
+
             let main_window = app.get_webview_window("main");
             let mut smtc_opt: Option<SmtcController> = None;
 
@@ -197,7 +232,7 @@ pub fn run() {
                 });
             }
 
-            info!("BitChord Desktop (Rust + Tauri 2 — Phase 5 Complete) initialized");
+            info!("BitChord Desktop (Rust + Tauri 2 — v0.5.1) initialized");
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

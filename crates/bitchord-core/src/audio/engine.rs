@@ -97,6 +97,7 @@ pub struct AudioEngine {
     cmd_tx: Sender<OutputCmd>,
     events_tx: broadcast::Sender<PlaybackSnapshot>,
     track_ended_rx: Arc<tokio::sync::Mutex<tokio::sync::mpsc::UnboundedReceiver<u64>>>,
+    loops_started: AtomicBool,
 }
 
 impl AudioEngine {
@@ -150,13 +151,29 @@ impl AudioEngine {
             cmd_tx,
             events_tx,
             track_ended_rx: Arc::new(tokio::sync::Mutex::new(ended_rx)),
+            loops_started: AtomicBool::new(false),
         });
 
-        engine.spawn_background_loops();
+        // Only spawn async background loops immediately if a Tokio runtime is already active;
+        // in Tauri desktop apps, `start_background_loops()` is called from `.setup()` once
+        // Tauri's async runtime is initialized.
+        if tokio::runtime::Handle::try_current().is_ok() {
+            engine.start_background_loops();
+        }
         engine
     }
 
-    fn spawn_background_loops(self: &Arc<Self>) {
+    /// Starts the async playhead ticker, AutoMix trigger, and EOF auto-advance tasks.
+    /// Safe to call multiple times; must be invoked inside a Tokio runtime context.
+    pub fn start_background_loops(self: &Arc<Self>) {
+        if self
+            .loops_started
+            .compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
+            .is_err()
+        {
+            return;
+        }
+
         // 1. Periodic playhead tick (250ms while playing) + AutoMix transition trigger
         let weak_tick = Arc::downgrade(self);
         tokio::spawn(async move {
@@ -1268,4 +1285,22 @@ fn audio_worker_loop(
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn audio_engine_constructs_without_tokio_runtime() {
+        let innertube = Arc::new(InnerTubeClient::new("en", "US"));
+        let resolver = Arc::new(StreamResolver::new());
+        let settings = Arc::new(SettingsStore::load_default());
+        let db = Arc::new(LibraryDb::open_in_memory().expect("in-memory db"));
+
+        // Must NOT panic when constructed outside a Tokio runtime (as in Tauri's main())
+        let engine = AudioEngine::new(innertube, resolver, settings, db);
+        assert_eq!(engine.snapshot().status, PlaybackStatus::Idle);
+    }
+}
+
 
