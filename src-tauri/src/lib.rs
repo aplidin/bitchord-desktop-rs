@@ -232,7 +232,7 @@ pub fn run() {
                 });
             }
 
-            info!("BitChord Desktop (Rust + Tauri 2 — v0.5.1) initialized");
+            info!("BitChord Desktop (Rust + Tauri 2 — v0.5.2) initialized");
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

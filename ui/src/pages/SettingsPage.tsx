@@ -955,7 +955,7 @@ export function SettingsPage({
             <div>
               <div className="settings-row-label">BitChord Desktop (Rust + Tauri 2)</div>
               <div className="settings-row-desc">
-                v0.5.1 • Phase 5 Complete (AutoMix AI, 10-Band EQ, QuickJS Modules, Scrobbling, Cross Control, Listen Together) • GPL-3.0
+                v0.5.2 • BitChord Labs • AutoMix AI, 10-Band EQ, QuickJS Modules, Scrobbling, Cross Control, Listen Together • GPL-3.0
               </div>
             </div>
             <span className="nav-badge" style={{ marginLeft: 0 }}>
